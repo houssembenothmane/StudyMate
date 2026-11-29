@@ -17,7 +17,7 @@
         android:textColor="@color/esprit_red" />
 
     <ProgressBar
-        android:id="@+id/assessment_progress"
+        android:id="@+id/lesson_progress"
         style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
         android:layout_height="4dp"
@@ -40,41 +40,64 @@
             android:paddingStart="20dp"
             android:paddingTop="18dp"
             android:paddingEnd="20dp"
-            android:paddingBottom="26dp">
+            android:paddingBottom="30dp">
 
             <TextView
-                android:id="@+id/take_assessment_title"
+                android:id="@+id/lesson_chapter"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@color/ink"
-                android:textSize="24sp"
+                android:textColor="@color/esprit_red"
+                android:textSize="14sp"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/take_assessment_instructions"
+                android:id="@+id/lesson_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:textColor="@color/muted"
-                android:textSize="15sp" />
+                android:textColor="@color/ink"
+                android:textSize="25sp"
+                android:textStyle="bold" />
 
-            <LinearLayout
-                android:id="@+id/assessment_questions"
+            <TextView
+                android:id="@+id/lesson_summary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textColor="@color/muted"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/lesson_content"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:orientation="vertical" />
+                android:background="@drawable/bg_card"
+                android:lineSpacingExtra="5dp"
+                android:padding="18dp"
+                android:textColor="@color/ink"
+                android:textIsSelectable="true"
+                android:textSize="16sp" />
 
-            <Button
-                android:id="@+id/button_submit_assessment"
+            <TextView
+                android:id="@+id/materials_heading"
                 android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="6dp"
-                android:background="@drawable/bg_primary_button"
-                android:text="@string/submit_assessment_button"
-                android:textAllCaps="false"
-                android:textColor="@color/surface"
-                android:textStyle="bold" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/materials_heading"
+                android:textColor="@color/ink"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/lesson_materials"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
