@@ -1,4 +1,4 @@
-package com.example.studymate2.Ui;
+package edu.esprit.studymate.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -10,13 +10,13 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.studymate2.BuildConfig;
-import com.example.studymate2.R;
-import com.example.studymate2.Data.ApiClient;
-import com.example.studymate2.Data.ApiException;
-import com.example.studymate2.Data.ApiModels;
-import com.example.studymate2.Data.SessionManager;
-
+import edu.esprit.studymate.BuildConfig;
+import edu.esprit.studymate.R;
+import edu.esprit.studymate.data.ApiClient;
+import edu.esprit.studymate.data.ApiException;
+import edu.esprit.studymate.data.ApiModels;
+import edu.esprit.studymate.data.LocalDb;
+import edu.esprit.studymate.data.SessionManager;
 
 import java.io.IOException;
 import java.util.concurrent.ExecutorService;
@@ -26,6 +26,7 @@ public class LoginActivity extends AppCompatActivity {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private ApiClient api;
     private SessionManager session;
+    private LocalDb localDb;
     private EditText identifierInput;
     private EditText passwordInput;
     private Button loginButton;
@@ -39,6 +40,7 @@ public class LoginActivity extends AppCompatActivity {
 
         api = new ApiClient(BuildConfig.API_BASE_URL);
         session = new SessionManager(this);
+        localDb = LocalDb.get(this);
         identifierInput = findViewById(R.id.input_identifier);
         passwordInput = findViewById(R.id.input_password);
         loginButton = findViewById(R.id.button_login);
@@ -74,6 +76,9 @@ public class LoginActivity extends AppCompatActivity {
         executor.execute(() -> {
             try {
                 ApiModels.LoginResult result = api.login(identifier, password);
+                // another person on this phone: do not keep the previous person's offline copy
+                ApiModels.User cachedUser = localDb.getUser();
+                if (cachedUser != null && !cachedUser.id.equals(result.user.id)) localDb.clear();
                 session.saveToken(result.token);
                 runOnUiThread(this::openDashboard);
             } catch (IOException | ApiException | org.json.JSONException exception) {
@@ -97,7 +102,17 @@ public class LoginActivity extends AppCompatActivity {
                     setLoading(false);
                     if (!exception.isUnauthorized()) showMessage(readableError(exception));
                 });
-            } catch (IOException | org.json.JSONException exception) {
+            } catch (IOException exception) {
+                // no connection: open the app anyway if lessons were downloaded to the phone
+                if (localDb.hasData()) {
+                    runOnUiThread(this::openDashboard);
+                } else {
+                    runOnUiThread(() -> {
+                        setLoading(false);
+                        showMessage(readableError(exception));
+                    });
+                }
+            } catch (org.json.JSONException exception) {
                 runOnUiThread(() -> {
                     setLoading(false);
                     showMessage(readableError(exception));

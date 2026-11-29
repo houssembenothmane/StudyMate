@@ -1,4 +1,4 @@
-package com.example.studymate2.Ui;
+package edu.esprit.studymate.ui;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -12,12 +12,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.example.studymate2.BuildConfig;
-import com.example.studymate2.R;
-import com.example.studymate2.Data.ApiClient;
-import com.example.studymate2.Data.ApiException;
-import com.example.studymate2.Data.ApiModels;
-import com.example.studymate2.Data.SessionManager;
+import edu.esprit.studymate.BuildConfig;
+import edu.esprit.studymate.R;
+import edu.esprit.studymate.data.ApiClient;
+import edu.esprit.studymate.data.ApiException;
+import edu.esprit.studymate.data.ApiModels;
+import edu.esprit.studymate.data.LocalDb;
+import edu.esprit.studymate.data.SessionManager;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -32,6 +33,7 @@ public class ChapterListActivity extends AppCompatActivity {
 
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private ApiClient api;
+    private LocalDb localDb;
     private SessionManager session;
     private ChapterAdapter adapter;
     private ProgressBar progressBar;
@@ -49,6 +51,7 @@ public class ChapterListActivity extends AppCompatActivity {
             return;
         }
         api = new ApiClient(BuildConfig.API_BASE_URL);
+        localDb = LocalDb.get(this);
         session = new SessionManager(this);
         TextView title = findViewById(R.id.chapters_title);
         TextView subtitle = findViewById(R.id.chapters_subtitle);
@@ -82,19 +85,7 @@ public class ChapterListActivity extends AppCompatActivity {
         progressBar.setVisibility(View.VISIBLE);
         executor.execute(() -> {
             try {
-                List<ApiModels.Chapter> chapters = api.getChapters(token, offeringId);
-                List<ChapterAdapter.Row> rows = new ArrayList<>();
-                for (ApiModels.Chapter chapter : chapters) {
-                    rows.add(ChapterAdapter.Row.chapter(chapter.title));
-                    for (ApiModels.LessonSummary lesson : chapter.lessons) {
-                        rows.add(ChapterAdapter.Row.lesson(lesson));
-                    }
-                }
-                runOnUiThread(() -> {
-                    progressBar.setVisibility(View.GONE);
-                    adapter.setItems(rows);
-                    emptyText.setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
-                });
+                showChapters(api.getChapters(token, offeringId), false);
             } catch (ApiException exception) {
                 if (exception.isUnauthorized()) {
                     session.clear();
@@ -103,7 +94,32 @@ public class ChapterListActivity extends AppCompatActivity {
                     showError(exception.getMessage());
                 }
             } catch (IOException | org.json.JSONException exception) {
-                showError(getString(R.string.error_server_connection));
+                // no connection: use the copy stored on the phone
+                List<ApiModels.Chapter> cached = localDb.getChapters(offeringId);
+                if (cached.isEmpty()) {
+                    showError(getString(R.string.error_server_connection));
+                } else {
+                    showChapters(cached, true);
+                }
+            }
+        });
+    }
+
+    private void showChapters(List<ApiModels.Chapter> chapters, boolean offline) {
+        List<ChapterAdapter.Row> rows = new ArrayList<>();
+        for (ApiModels.Chapter chapter : chapters) {
+            rows.add(ChapterAdapter.Row.chapter(chapter.title));
+            for (ApiModels.LessonSummary lesson : chapter.lessons) {
+                rows.add(ChapterAdapter.Row.lesson(lesson));
+            }
+        }
+        runOnUiThread(() -> {
+            if (isFinishing() || isDestroyed()) return;
+            progressBar.setVisibility(View.GONE);
+            adapter.setItems(rows);
+            emptyText.setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
+            if (offline) {
+                Toast.makeText(this, R.string.offline_mode_toast, Toast.LENGTH_SHORT).show();
             }
         });
     }
