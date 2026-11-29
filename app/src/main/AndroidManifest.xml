@@ -22,31 +22,19 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".activity_subject_list"
+            android:name=".activity_assessment_list.xml"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".item_subject"
+            android:name=".AssessmentListActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".item_course_row"
+            android:name=".activity_take_assessment"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".activity_chapter_list"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".Activity_manage_chapters"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".activity_lesson"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
-            android:name=".Activity_edit_lesson"
+            android:name=".item_assessment"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>
