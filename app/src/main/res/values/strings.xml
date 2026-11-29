@@ -62,4 +62,24 @@
     <string name="assessment_result">Résultat : %1$.2f / %2$.2f</string>
     <string name="download_started">Téléchargement de %1$s…</string>
     <string name="button_download">Télécharger</string>
+    <!-- Copy these lines into res/values/strings.xml, just before </resources> -->
+    <string name="button_ask_ai">Poser une question à l’assistant</string>
+    <string name="button_ask_ai_disabled">Assistant IA désactivé par l’enseignant</string>
+    <string name="offline_note_lesson">Mode hors ligne : les fichiers de cours ne sont pas disponibles.</string>
+    <string name="offline_mode_toast">Mode hors ligne : contenu téléchargé sur le téléphone.</string>
+    <string name="button_offline">Télécharger pour le hors-ligne</string>
+    <string name="offline_status_none">Hors ligne : rien n’est encore téléchargé.</string>
+    <string name="offline_status_ready">Disponible hors ligne · mis à jour le %1$s</string>
+    <string name="offline_status_mode">Mode hors ligne · données du %1$s</string>
+    <string name="offline_downloading">Téléchargement des matières…</string>
+    <string name="offline_done">Matières téléchargées : elles sont disponibles hors ligne.</string>
+    <string name="offline_failed">Téléchargement impossible. Vérifiez la connexion.</string>
+    <string name="chat_default_title">Assistant</string>
+    <string name="chat_subtitle">Réponses uniquement à partir de cette leçon · fonctionne hors ligne</string>
+    <string name="chat_input_hint">Posez une question sur la leçon</string>
+    <string name="chat_send">Envoyer</string>
+    <string name="chat_welcome">Bonjour ! Posez-moi une question sur cette leçon. Je réponds uniquement à partir de son contenu, même sans connexion.</string>
+    <string name="chat_no_lesson">Cette leçon n’est pas disponible sur le téléphone. Ouvrez-la une fois avec une connexion, ou utilisez « Télécharger pour le hors-ligne ».</string>
+    <string name="chat_ai_disabled">L’assistant IA est désactivé par l’enseignant pour cette matière.</string>
+
 </resources>
