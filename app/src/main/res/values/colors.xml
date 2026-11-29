@@ -1,0 +1,11 @@
+<resources>
+    <color name="esprit_red">#9A1F31</color>
+    <color name="esprit_pink">#FFC0CB</color>
+    <color name="esprit_gray">#808080</color>
+    <color name="ink">#242329</color>
+    <color name="muted">#77747C</color>
+    <color name="canvas">#F7F5F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="line">#E7E2E3</color>
+    <color name="danger">#B42318</color>
+</resources>

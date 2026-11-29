@@ -1,0 +1,44 @@
+<resources>
+    <style name="Theme.StudyMate" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/esprit_red</item>
+        <item name="colorPrimaryVariant">@color/esprit_red</item>
+        <item name="colorSecondary">@color/esprit_pink</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/esprit_red</item>
+        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">@color/canvas</item>
+        <item name="android:colorAccent">@color/esprit_red</item>
+    </style>
+    <!-- Copy these lines into res/values/strings.xml, just before </resources> -->
+    <string name="ai_switch_label">Assistant IA pour les étudiants</string>
+    <string name="ai_switch_hint">Désactivé, il empêche les étudiants de poser des questions à l’assistant sur cette matière.</string>
+    <string name="ai_enabled_msg">Assistant IA activé.</string>
+    <string name="ai_disabled_msg">Assistant IA désactivé.</string>
+    <string name="button_add_chapter">+ Ajouter un chapitre</string>
+    <string name="button_add_lesson">+ Leçon</string>
+    <string name="button_rename">Renommer</string>
+    <string name="button_delete">Supprimer</string>
+    <string name="button_save">Enregistrer</string>
+    <string name="chapter_title_hint">Titre du chapitre</string>
+    <string name="dialog_new_chapter">Nouveau chapitre</string>
+    <string name="dialog_rename_chapter">Renommer le chapitre</string>
+    <string name="dialog_delete_chapter">Supprimer ce chapitre ?</string>
+    <string name="dialog_delete_chapter_msg">Toutes ses leçons et leurs fichiers seront supprimés.</string>
+    <string name="dialog_delete_lesson">Supprimer cette leçon</string>
+    <string name="dialog_delete_lesson_msg">La leçon et ses fichiers seront supprimés.</string>
+    <string name="dialog_delete_file">Supprimer ce fichier ?</string>
+    <string name="manage_empty">Aucun chapitre pour le moment. Ajoutez le premier.</string>
+    <string name="edit_lesson_new">Nouvelle leçon</string>
+    <string name="edit_lesson_edit">Modifier la leçon</string>
+    <string name="lesson_title_hint">Titre de la leçon</string>
+    <string name="lesson_summary_hint">Résumé (facultatif)</string>
+    <string name="lesson_content_hint">Contenu de la leçon</string>
+    <string name="button_add_file">Ajouter un fichier</string>
+    <string name="save_first_hint">Enregistrez d’abord la leçon pour pouvoir ajouter des fichiers.</string>
+    <string name="lesson_saved">Leçon enregistrée.</string>
+    <string name="file_uploaded">Fichier ajouté.</string>
+    <string name="file_too_large">Fichier trop volumineux (10 Mo maximum).</string>
+    <string name="error_title_required">Le titre est obligatoire.</string>
+
+</resources>
