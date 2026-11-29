@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -54,10 +55,19 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:layout_marginBottom="14dp"
         android:text="@string/dashboard_subtitle"
         android:textColor="@color/muted"
         android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/offline_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="12dp"
+        android:textColor="@color/muted"
+        android:textSize="12sp"
+        android:visibility="gone" />
 
     <Button
         android:id="@+id/button_assessments"
@@ -66,6 +76,17 @@
         android:layout_marginBottom="10dp"
         android:backgroundTint="@color/surface"
         android:text="@string/button_assessments"
+        android:textAllCaps="false"
+        android:textColor="@color/esprit_red"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/button_offline"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginBottom="10dp"
+        android:backgroundTint="@color/surface"
+        android:text="@string/button_offline"
         android:textAllCaps="false"
         android:textColor="@color/esprit_red"
         android:visibility="gone" />
